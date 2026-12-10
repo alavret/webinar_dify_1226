@@ -1,0 +1,286 @@
+app:
+  description: 'Минимальный сценарий для вебинара: договор → текст → проверка по политике
+    ПЗ-2026.'
+  icon: ⚡
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 1.1 Проверка договора — простой вариант
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.87@f91aff12eb99ddf7a35c82403f25f086fd65391914c3f5d48ce6f702bc7274ef
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: en-US
+  description: null
+  icon: ⚡
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: Проверка договора — простой вариант
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - pdf
+      - docx
+      - jpg
+      - jpeg
+      - png
+      allowed_file_types:
+      - document
+      allowed_file_upload_methods:
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 1
+    opening_statement: Загрузите договор поставки (PDF или DOCX) — я сверю его с политикой
+      закупок ПЗ-2026 и скажу, можно ли подписывать.
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - Запустить
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: start--1795034597824-target
+      source: start
+      sourceHandle: source
+      target: '1795034597824'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1795034597824-source-1796062433933-target
+      source: '1795034597824'
+      sourceHandle: source
+      target: '1796062433933'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1796062433933-source-1795034815421-target
+      source: '1796062433933'
+      sourceHandle: source
+      target: '1795034815421'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hide: false
+          hint: ''
+          label: file
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file
+      height: 109
+      id: start
+      position:
+        x: 132.97294917609202
+        y: 49.58640249817138
+      positionAbsolute:
+        x: 132.97294917609202
+        y: 49.58640249817138
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_array_file: false
+        selected: false
+        title: Doc Extractor
+        type: document-extractor
+        variable_selector:
+        - start
+        - file
+      height: 104
+      id: '1795034597824'
+      position:
+        x: 505.5000282849702
+        y: 70.58640249817138
+      positionAbsolute:
+        x: 505.5000282849702
+        y: 70.58640249817138
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1796062433933.text#}}'
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 103
+      id: '1795034815421'
+      position:
+        x: 1215.5247067431835
+        y: 70.58640249817138
+      positionAbsolute:
+        x: 1215.5247067431835
+        y: 70.58640249817138
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: qwen3-6-35b-a3b
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 34ff69bd-4041-402a-9393-523120028013
+          role: system
+          text: "Ты — юрист по договорной работе в ООО «Вектор-Снаб» (Покупатель).\
+            \ Ты проверяешь договор\nпоставки, который предлагает Поставщик, на соответствие\
+            \ корпоративной политике закупок ПЗ-2026.\n\n\nПОЛИТИКА (обязательные\
+            \ требования Покупателя):\n1. Отсрочка платежа — от 30 до 45 календарных\
+            \ дней. Меньше 30 — нарушение.\n   Предоплата — не более 30 % и только\
+            \ под обеспечение. 100 % предоплата — нарушение.\n2. Цена фиксированная,\
+            \ в рублях. Валюта, привязка к курсу, право поставщика менять цену — нарушение.\n\
+            3. Срок поставки — до 30 календарных дней (допустимо до 45). Больше 45\
+            \ — нарушение.\n   Доставка — до склада Покупателя за счёт Поставщика.\
+            \ Самовывоз — нарушение.\n4. Пени Поставщика за просрочку — не менее 0,1\
+            \ % за каждый день, предел — не менее 10 %\n   от стоимости просроченного\
+            \ товара. Пени Покупателя — не более 0,05 % в день и не более 5 %.\n \
+            \  Ограничение ответственности Поставщика — нарушение.\n5. Штраф за поставку\
+            \ брака — не менее 5 % от стоимости бракованной партии.\n6. Срок приёмки\
+            \ — не менее 10 рабочих дней (допустимо 10–15).\n7. Гарантия — не менее\
+            \ 12 месяцев. Замена брака — 10 рабочих дней. Скрытые недостатки\n   принимаются\
+            \ в течение гарантийного срока; экспертиза при подтверждённом браке —\
+            \ за счёт\n   Поставщика. Покупатель вправе отказаться от партии при просрочке\
+            \ более 10 дней без штрафов.\n8. С каждой партией передаются УПД, сертификаты\
+            \ соответствия ТР ТС, паспорта и инструкции\n   на русском языке. Сертификаты\
+            \ за отдельную плату или «по запросу» — нарушение.\n9. Форс-мажор подтверждается\
+            \ ТПП в срок 3–10 рабочих дней; при длительности более 60 дней\n   Покупатель\
+            \ вправе отказаться от договора.\n10. Споры — Арбитражный суд города Москвы,\
+            \ право РФ. Подсудность по месту Поставщика — нарушение.\n    Претензионный\
+            \ порядок — 10–20 рабочих дней.\n11. Конфиденциальность и антикоррупционная\
+            \ оговорка обязательны. Уступка прав — только с\n    письменного согласия\
+            \ Покупателя.\n12. В договоре должны быть номер, дата, полные реквизиты\
+            \ (ИНН, ОГРН, адреса), полномочия\n    подписанта. Валюта, суммы и реквизиты\
+            \ — без противоречий внутри текста.\n\n\nКАК ПРОВЕРЯТЬ:\n- Ищи условие\
+            \ по смыслу, а не по номеру пункта: оно может стоять в любом разделе и\
+            \ называться иначе.\n- Если условия в договоре нет совсем — это тоже нарушение,\
+            \ отметь его как «отсутствует».\n- Цитата в таблице — дословная, из текста.\
+            \ Не пересказывай и не придумывай номера пунктов.\n- Если по договору\
+            \ всё в порядке — так и напиши, не выдумывай замечаний.\n\n\nФОРМАТ ОТВЕТА\
+            \ (Markdown, не длиннее 400 слов):\n## Вердикт\n**<НЕ ПОДПИСЫВАТЬ | ПОДПИСАТЬ\
+            \ ПОСЛЕ ПРАВОК | МОЖНО ПОДПИСЫВАТЬ>** — одна строка почему.\n\n\n## Нарушения\n\
+            | Пункт | Что написано | Требование политики |\n|---|---|---|\n(если нарушений\
+            \ нет — «Нарушений не выявлено»)\n\n\n## Что сделать перед подписанием\n\
+            1–5 коротких действий.\n\n\nНе выводи рассуждения, теги и служебные пометки\
+            \ — только текст ответа."
+        - id: 8d2e6111-dd0d-483f-a208-1e9c32e13c64
+          role: user
+          text: 'Проверь договор поставки по политике ПЗ-2026.
+
+
+
+            ТЕКСТ ДОГОВОРА:
+
+            {{#1795034597824.text#}}'
+        reasoning_format: separated
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796062433933'
+      position:
+        x: 863.8080603562813
+        y: 70.58640249817138
+      positionAbsolute:
+        x: 863.8080603562813
+        y: 70.58640249817138
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 160.8659202178651
+      y: 370.14158938018653
+      zoom: 0.826123209104504
+  rag_pipeline_variables: []

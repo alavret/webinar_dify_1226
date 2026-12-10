@@ -137,6 +137,7 @@ workflow:
         sourceType: code
         targetType: if-else
       id: e-parse_clef-router-source
+      selected: false
       source: parse_clef
       sourceHandle: source
       target: router
@@ -175,6 +176,7 @@ workflow:
         sourceType: if-else
         targetType: end
       id: e-router-end_complaint-case_complaint
+      selected: false
       source: router
       sourceHandle: case_complaint
       target: end_complaint
@@ -187,6 +189,7 @@ workflow:
         sourceType: if-else
         targetType: end
       id: e-router-end_spam-false
+      selected: false
       source: router
       sourceHandle: 'false'
       target: end_spam
@@ -713,7 +716,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: 235.9412295675661
-      y: -82.22162787725142
-      zoom: 0.7948284406896643
+      x: 53.45030231376069
+      y: 127.63612162431548
+      zoom: 0.5961571335633482
   rag_pipeline_variables: []

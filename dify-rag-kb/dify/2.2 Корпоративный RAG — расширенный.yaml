@@ -1,0 +1,799 @@
+app:
+  description: 'Расширенный корпоративный RAG для ООО «Вектор-Снаб»: переформулировка
+    с памятью диалога, гибридный поиск + bge-reranker-v2-m3, фильтр по порогу score
+    (защита от галлюцинаций) и гарантированные ссылки на документы.'
+  icon: 🧭
+  icon_background: '#D1E9FF'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 2.2 Корпоративный RAG — расширенный
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.87@f91aff12eb99ddf7a35c82403f25f086fd65391914c3f5d48ce6f702bc7274ef
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: en-US
+  description: null
+  icon: 🧭
+  icon_background: '#D1E9FF'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: Корпоративный RAG — расширенный
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      number_limits: 3
+    opening_statement: 'Здравствуйте! Я корпоративный RAG-ассистент ООО «Вектор-Снаб»
+      (расширенная версия).
+
+
+      Умею учитывать контекст диалога, искать по точным кодам ошибок и регламентам
+      (`bge-m3` + `bge-reranker-v2-m3`), указывать источники и честно сообщать, если
+      данных нет в базе.'
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - У меня ошибка ERR-VPN-401 при подключении к WireGuard — как исправить?
+    - Хочу заказать второй монитор за 32 000 руб. — с кем согласовывать и какая форма?
+    - К нам завтра едет клиент на машине, нужно оформить пропуск и парковку — к кому
+      идти?
+    - Какой размер годовой премии и как получить SSH к продовой БД?
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: e-start-rewrite-source
+      source: start
+      sourceHandle: source
+      target: rewrite
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: e-rewrite-clean_query-source
+      source: rewrite
+      sourceHandle: source
+      target: clean_query
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: knowledge-retrieval
+      id: e-clean_query-retrieve-source
+      source: clean_query
+      sourceHandle: source
+      target: retrieve
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: e-retrieve-filter_ctx-source
+      source: retrieve
+      sourceHandle: source
+      target: filter_ctx
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: e-filter_ctx-guard_found-source
+      source: filter_ctx
+      sourceHandle: source
+      target: guard_found
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: e-guard_found-synthesize-true
+      source: guard_found
+      sourceHandle: 'true'
+      target: synthesize
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: e-guard_found-answer_not_found-false
+      source: guard_found
+      sourceHandle: 'false'
+      target: answer_not_found
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: e-synthesize-format_answer-source
+      source: synthesize
+      sourceHandle: source
+      target: format_answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: e-format_answer-answer-source
+      source: format_answer
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables: []
+      height: 73
+      id: start
+      position:
+        x: 53.17174971848249
+        y: 299
+      positionAbsolute:
+        x: 53.17174971848249
+        y: 299
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        desc: Разрешает местоимения и уточнения из истории диалога, сохраняя коды
+          ошибок и формы.
+        error_strategy: default-value
+        memory:
+          query_prompt_template: 'Текущее сообщение сотрудника: {{#sys.query#}}
+
+            Сформируй один самодостаточный поисковый запрос:'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 6
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0
+          mode: chat
+          name: qwen3-6-35b-a3b
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 4bfaca27-0861-4da9-a514-5954bf7a9014
+          role: system
+          text: "Ты — модуль подготовки поискового запроса для корпоративной базы\
+            \ знаний ООО «Вектор-Снаб».\nБаза знаний содержит 3 раздела:\n1) Справочник\
+            \ сотрудников, оргструктура, отпуска, командировки, гибридный график;\n\
+            2) ИТ-поддержка: учётные записи, 2FA, VPN (WireGuard/OpenVPN), почта,\
+            \ установка ПО, печать/МФУ, переговорные;\n3) АХО: заказ оборудования,\
+            \ мебели, канцтоваров, пропуска СКУД, гости, парковка.\n\nТВОЯ ЗАДАЧА:\n\
+            Преобразовать последнее сообщение пользователя (с учётом истории диалога,\
+            \ если это уточняющий вопрос)\nв один самодостаточный, точный поисковый\
+            \ запрос на русском языке для гибридного поиска (вектор + BM25).\n\nПРАВИЛА:\n\
+            1. Если вопрос уже самодостаточный — оставь его смысл почти без изменений,\
+            \ убери лишние вводные слова.\n2. Если вопрос ссылается на контекст («а\
+            \ сколько ждать?», «кто это согласует?», «а если потерял?») —\n   подставь\
+            \ конкретный объект из истории диалога.\n3. ОБЯЗАТЕЛЬНО сохраняй дословно\
+            \ все коды ошибок, артикулы, номера форм, порты, фамилии и названия\n\
+            \   (например: ERR-VPN-401, ERR-VPN-504, ERR-MAIL-421, C6000, TK-8345,\
+            \ AHO-EQ, AHO-FURN, AHO-STAT,\n   AHO-GUEST, IT-SW, М-15, Follow-Me, WireGuard).\n\
+            4. Не отвечай на сам вопрос и не придумывай факты.\n5. Верни ТОЛЬКО одну\
+            \ строку поискового запроса без кавычек, без пояснений и без тегов <think>."
+        reasoning_format: tagged
+        selected: false
+        structured_output: null
+        structured_output_enabled: false
+        title: 1. Переформулировка запроса
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector: []
+          enabled: false
+      height: 184
+      id: rewrite
+      position:
+        x: 350
+        y: 320
+      positionAbsolute:
+        x: 350
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import re\n\nTHINK_RE = re.compile(r\"<think(?:ing)?[^>]*>.*?(?:</think(?:ing)?>|$)\"\
+          , re.S | re.I)\nPREFIX_RE = re.compile(r\"^(?:поисковый\\s+запрос|запрос|query)\\\
+          s*[:\\-—]\\s*\", re.I)\n\n\ndef main(rewritten: str, original_query: str)\
+          \ -> dict:\n    \"\"\"Очищает переформулированный запрос от <think>, кавычек\
+          \ и мусора; при сбое откатывается на исходный.\"\"\"\n    orig = (original_query\
+          \ or \"\").strip()\n    text = THINK_RE.sub(\" \", rewritten or \"\").strip()\n\
+          \    # Берём первую непустую строку\n    lines = [ln.strip() for ln in text.splitlines()\
+          \ if ln.strip()]\n    q = lines[0] if lines else \"\"\n    q = PREFIX_RE.sub(\"\
+          \", q).strip()\n    q = q.strip('\"' + \"'\" + '«»` ')\n    q = re.sub(r\"\
+          \\s+\", \" \", q).strip()\n\n    # Защита от слишком короткого или слишком\
+          \ длинного/сломанного вывода\n    if len(q) < 3 or len(q) > 400:\n     \
+          \   q = orig\n\n    return {\"query\": q or orig}\n"
+        code_language: python3
+        desc: Удаляет теги <think>/кавычки и откатывается на исходный sys.query при
+          сбое.
+        outputs:
+          query:
+            children: null
+            type: string
+        selected: false
+        title: 1b. Нормализация запроса
+        type: code
+        variables:
+        - value_selector:
+          - rewrite
+          - text
+          variable: rewritten
+        - value_selector:
+          - sys
+          - query
+          variable: original_query
+      height: 112
+      id: clean_query
+      position:
+        x: 640
+        y: 320
+      positionAbsolute:
+        x: 640
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - RInfUnnA5EwPK3drbM6qRAFBHJx2a+Osjjx5D3+b2NjRNUTPZyLKCkLQyBmBNM8N
+        - wMfVShJM3lDvUT+/Pq8jSSIx4/HUs9RHy3Ye3F0P7PG9j2Ae58wQF/LkO7aJ1hcp
+        desc: 'После импорта привяжите Базу знаний (Hybrid Search: bge-m3 + BM25,
+          Rerank: bge-reranker-v2-m3).'
+        metadata_filtering_mode: disabled
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          score_threshold: null
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - clean_query
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 2. Гибридный поиск + Rerank
+        type: knowledge-retrieval
+      height: 150
+      id: retrieve
+      position:
+        x: 930
+        y: 320
+      positionAbsolute:
+        x: 930
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\nMIN_SCORE = 0.30\nMAX_CHUNKS = 6\nMAX_CHARS_PER_CHUNK\
+          \ = 2200\n\n\ndef _extract_meta(item):\n    meta = item.get(\"metadata\"\
+          ) if isinstance(item.get(\"metadata\"), dict) else {}\n    doc_name = (\n\
+          \        meta.get(\"document_name\")\n        or item.get(\"title\")\n \
+          \       or meta.get(\"title\")\n        or meta.get(\"dataset_name\")\n\
+          \        or \"Документ базы знаний\"\n    )\n    score = meta.get(\"score\"\
+          )\n    if score is None:\n        score = item.get(\"score\")\n    try:\n\
+          \        score_val = float(score) if score is not None else None\n    except\
+          \ (TypeError, ValueError):\n        score_val = None\n    content = (item.get(\"\
+          content\") or meta.get(\"content\") or \"\").strip()\n    page = meta.get(\"\
+          page\")\n    dataset_id = meta.get(\"dataset_id\")\n    document_id = meta.get(\"\
+          document_id\")\n    return str(doc_name).strip(), score_val, content, page,\
+          \ dataset_id, document_id\n\n\ndef _doc_url(dataset_id, document_id):\n\
+          \    \"\"\"Ссылка на документ в консоли Dify — тот же адрес, что и в попапе\
+          \ цитат.\"\"\"\n    if dataset_id and document_id:\n        return f\"/datasets/{dataset_id}/documents/{document_id}\"\
+          \n    return \"\"\n\n\ndef main(results: list) -> dict:\n    \"\"\"Фильтрует\
+          \ чанки по порогу, дедуплицирует и собирает контекст, список источников\
+          \ и карту ссылок.\"\"\"\n    empty = {\n        \"found\": False,\n    \
+          \    \"chunks_count\": 0,\n        \"max_score\": 0.0,\n        \"context_text\"\
+          : \"\",\n        \"sources_md\": \"\",\n        \"sources_links\": \"{}\"\
+          ,\n    }\n    if not isinstance(results, list) or not results:\n       \
+          \ return empty\n\n    kept = []\n    seen_fingerprints = set()\n\n    for\
+          \ raw in results:\n        if not isinstance(raw, dict):\n            continue\n\
+          \        doc_name, score_val, content, page, dataset_id, document_id = _extract_meta(raw)\n\
+          \        if not content:\n            continue\n        # Если reranker/retriever\
+          \ вернул score — отсекаем шум ниже порога\n        if score_val is not None\
+          \ and score_val < MIN_SCORE:\n            continue\n        fp = re.sub(r\"\
+          \\s+\", \" \", content[:180].lower())\n        if fp in seen_fingerprints:\n\
+          \            continue\n        seen_fingerprints.add(fp)\n        kept.append((doc_name,\
+          \ score_val, content[:MAX_CHARS_PER_CHUNK], page, dataset_id, document_id))\n\
+          \n    # Сортируем по убыванию score (если score есть)\n    kept.sort(key=lambda\
+          \ x: (x[1] is not None, x[1] or 0.0), reverse=True)\n    kept = kept[:MAX_CHUNKS]\n\
+          \n    if not kept:\n        return empty\n\n    # Нумеруем ИСТОЧНИКИ (документы),\
+          \ а не чанки: [Источник N] всегда указывает на документ N.\n    doc_numbers\
+          \ = {}\n    doc_order = []\n    doc_best = {}\n\n    blocks = []\n    for\
+          \ doc_name, score_val, content, page, dataset_id, document_id in kept:\n\
+          \        if doc_name not in doc_numbers:\n            doc_numbers[doc_name]\
+          \ = len(doc_numbers) + 1\n            doc_order.append((doc_name, _doc_url(dataset_id,\
+          \ document_id)))\n            doc_best[doc_name] = score_val\n        elif\
+          \ score_val is not None and (doc_best.get(doc_name) is None or score_val\
+          \ > doc_best[doc_name]):\n            doc_best[doc_name] = score_val\n\n\
+          \        n = doc_numbers[doc_name]\n        page_str = f\", стр. {page}\"\
+          \ if page else \"\"\n        score_str = f\", релевантность {score_val:.2f}\"\
+          \ if score_val is not None else \"\"\n        blocks.append(f\"[Источник\
+          \ {n}: {doc_name}{page_str}{score_str}]\\n{content}\")\n\n    source_lines\
+          \ = []\n    links = {}\n    for doc_name, url in doc_order:\n        n =\
+          \ doc_numbers[doc_name]\n        best = doc_best.get(doc_name)\n       \
+          \ score_note = f\" (макс. релевантность: {best:.2f})\" if best is not None\
+          \ else \"\"\n        source_lines.append(f\"{n}. {doc_name}{score_note}\"\
+          )\n        # Карта «номер источника → ссылка на документ»: по ней format_answer\
+          \ отличает\n        # реальные источники от номеров, которые модель придумала\
+          \ сама.\n        links[str(n)] = url or \"\"\n\n    scores = [x[1] for x\
+          \ in kept if x[1] is not None]\n    max_score = round(max(scores), 4) if\
+          \ scores else 1.0\n\n    return {\n        \"found\": True,\n        \"\
+          chunks_count\": len(kept),\n        \"max_score\": max_score,\n        \"\
+          context_text\": \"\\n\\n---\\n\\n\".join(blocks),\n        \"sources_md\"\
+          : \"\\n\".join(source_lines),\n        \"sources_links\": json.dumps(links,\
+          \ ensure_ascii=False),\n    }\n"
+        code_language: python3
+        desc: Отсекает шум (score < 0.30), дедуплицирует чанки, нумерует источники
+          по документам и собирает карту ссылок на них.
+        outputs:
+          chunks_count:
+            children: null
+            type: number
+          context_text:
+            children: null
+            type: string
+          found:
+            children: null
+            type: boolean
+          max_score:
+            children: null
+            type: number
+          sources_links:
+            children: null
+            type: string
+          sources_md:
+            children: null
+            type: string
+        selected: false
+        title: 3. Фильтр и сборка контекста
+        type: code
+        variables:
+        - value_selector:
+          - retrieve
+          - result
+          variable: results
+      height: 128
+      id: filter_ctx
+      position:
+        x: 1220
+        y: 320
+      positionAbsolute:
+        x: 1220
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '='
+            id: cond-found
+            value: true
+            varType: boolean
+            variable_selector:
+            - filter_ctx
+            - found
+          logical_operator: and
+        desc: Если релевантных фрагментов нет — сразу честный ответ без вызова LLM.
+        selected: false
+        title: 4. Источники найдены?
+        type: if-else
+      height: 184
+      id: guard_found
+      position:
+        x: 1510
+        y: 320
+      positionAbsolute:
+        x: 1510
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: 'В корпоративной базе знаний ООО «Вектор-Снаб» не найдено релевантных
+          документов по вашему запросу.
+
+
+          Я не угадываю правила и не придумываю регламенты — чтобы получить точный
+          ответ, обратитесь напрямую в профильное подразделение:
+
+
+          | Тема вопроса | Подразделение / контакт | Телефон / канал |
+
+          |---|---|---|
+
+          | Учётные записи, VPN, ПО, техника, печать | ИТ Service Desk | доб. **1111**,
+          `servicedesk@vektor-snab.ru`, портал `help.vektor-snab.ru` |
+
+          | Информационная безопасность, доступы | Отдел ИБ (Кузнецов Д.В.) | доб.
+          **1150**, `sec@vektor-snab.ru` |
+
+          | Оборудование, мебель, канцтовары, пропуска, парковка | АХО (Морозова О.И.)
+          | доб. **1200**, `aho@vektor-snab.ru`, каб. 402 |
+
+          | Отпуска, справки, компенсации, кадры | Отдел персонала (Волкова Н.П.)
+          | доб. **1305**, `hr@vektor-snab.ru`, каб. 412 |
+
+          | Командировки, авансовые отчёты, выплаты | Бухгалтерия (Зайцева И.А.) |
+          доб. **1320**, `buh@vektor-snab.ru`, каб. 415 |
+
+
+          Если вопрос относится к внутренним регламентам (ИТ, АХО, кадры, справочник
+          сотрудников), попробуйте уточнить формулировку или указать код ошибки /
+          название заявки.'
+        desc: ''
+        selected: false
+        title: 4b. Нет в базе знаний
+        type: answer
+        variables: []
+      height: 628
+      id: answer_not_found
+      position:
+        x: 1820
+        y: 640.4876313601735
+      positionAbsolute:
+        x: 1820
+        y: 640.4876313601735
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - retrieve
+          - result
+        default_value:
+        - key: text
+          type: string
+          value: Модель не смогла сформировать ответ. Попробуйте повторить запрос.
+        desc: Строгий ответ по отфильтрованным источникам. Context включён — Dify
+          сам строит нативные цитаты (CITATIONS).
+        error_strategy: default-value
+        memory:
+          query_prompt_template: ''
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 6
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0
+          mode: chat
+          name: qwen3-6-35b-a3b
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - role: system
+          text: "Ты — корпоративный RAG-ассистент ООО «Вектор-Снаб».\nТы отвечаешь\
+            \ на вопросы сотрудников СТРОГО по проверенным фрагментам из базы знаний.\n\
+            \nЖЕСТКИЕ ПРАВИЛА (НАРУШАТЬ НЕЛЬЗЯ):\n1. Опирайся ТОЛЬКО на переданные\
+            \ ниже фрагменты. Каждый фрагмент начинается заголовком\n   `[Источник\
+            \ N: имя файла, ...]`. Любые суммы, сроки, контакты, коды ошибок, номера\
+            \ кабинетов\n   и формы заявок бери строго из текста фрагментов.\n2. Номера\
+            \ источников бери ТОЛЬКО из этих заголовков. Если в контексте один источник\
+            \ — во всём\n   ответе используй только `[Источник 1]`. Никогда не придумывай\
+            \ номера, которых нет в заголовках,\n   и не нумеруй пункты своего ответа\
+            \ как источники.\n3. Если вопрос состоит из нескольких частей и по одной\
+            \ из частей в источниках НЕТ информации —\n   честно ответь на найденную\
+            \ часть и отдельно напиши: «По части вопроса о <...> информации в базе\
+            \ знаний нет».\n4. Если переданные источники вообще не содержат ответа\
+            \ на вопрос — НЕ фантазируй, прямо напиши,\n   что в найденных документах\
+            \ нет ответа на этот вопрос, и укажи, к какому подразделению обратиться.\n\
+            5. Форматируй ответ на русском языке ясно и практично: короткий прямой\
+            \ ответ + нумерованные шаги\n   или таблица (если уместно).\n6. Не добавляй\
+            \ в конце собственный раздел «Использованные документы» — он добавится\
+            \ автоматически.\n7. Не выводи рассуждения, теги <think> и служебные комментарии\
+            \ — только готовый ответ."
+        - role: user
+          text: 'ВОПРОС СОТРУДНИКА:
+
+            {{#sys.query#}}
+
+
+            ПЕРЕФОРМУЛИРОВАННЫЙ ПОИСКОВЫЙ ЗАПРОС:
+
+            {{#clean_query.query#}}
+
+
+            НАЙДЕННЫЕ ФРАГМЕНТЫ БАЗЫ ЗНАНИЙ:
+
+            {{#filter_ctx.context_text#}}'
+        reasoning_format: tagged
+        selected: false
+        structured_output: null
+        structured_output_enabled: false
+        title: 5. Синтез ответа со ссылками
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector: []
+          enabled: false
+      height: 200
+      id: synthesize
+      position:
+        x: 1825.3949685683656
+        y: 320
+      positionAbsolute:
+        x: 1825.3949685683656
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\nTHINK_RE = re.compile(r\"<think(?:ing)?[^>]*>.*?(?:</think(?:ing)?>|$)\"\
+          , re.S | re.I)\nSRC_RE = re.compile(r\"\\[([^\\[\\]]*?Источник[^\\[\\]]*?)\\\
+          ]\")\n\n\ndef _valid_numbers(sources_md: str, sources_links: str) -> set:\n\
+          \    \"\"\"Номера источников, которые реально есть в контексте (по карте\
+          \ ссылок или по списку).\"\"\"\n    numbers = set()\n    if sources_links:\n\
+          \        try:\n            loaded = json.loads(sources_links)\n        \
+          \    if isinstance(loaded, dict):\n                numbers = {str(k) for\
+          \ k in loaded}\n        except (ValueError, TypeError):\n            numbers\
+          \ = set()\n    if not numbers and sources_md:\n        numbers = set(re.findall(r\"\
+          ^\\s*(\\d+)\\.\", sources_md, re.M))\n    return numbers\n\n\ndef _clean_markers(answer_text:\
+          \ str, valid: set) -> str:\n    \"\"\"Оставляет [Источник N] только для\
+          \ реально найденных документов.\"\"\"\n    def repl(match):\n        found\
+          \ = []\n        for num in re.findall(r\"Источник\\s*(\\d+)\", match.group(1)):\n\
+          \            if num in valid and num not in found:\n                found.append(num)\n\
+          \        return \" \".join(f\"[Источник {n}]\" for n in found)\n\n    text\
+          \ = SRC_RE.sub(repl, answer_text)\n    text = re.sub(r\"[ \\t]+([.,;:!?])\"\
+          , r\"\\1\", text)\n    text = re.sub(r\"(?<!\\.)\\.\\.(?!\\.)\", \".\",\
+          \ text)\n    text = re.sub(r\"[ \\t]{2,}\", \" \", text)\n    text = re.sub(r\"\
+          \\n{3,}\", \"\\n\\n\", text)\n    return text.strip()\n\n\ndef main(answer_text:\
+          \ str, sources_md: str, search_query: str, sources_links: str = \"\") ->\
+          \ dict:\n    \"\"\"Чистит  thinking, вырезает ссылки на несуществующие источники\
+          \ и прикладывает список документов.\"\"\"\n    clean = THINK_RE.sub(\"\"\
+          , answer_text or \"\").strip()\n    if not clean:\n        clean = \"Не\
+          \ удалось сформировать ответ. Попробуйте повторить запрос.\"\n\n    clean\
+          \ = _clean_markers(clean, _valid_numbers(sources_md, sources_links))\n\n\
+          \    footer_parts = []\n    if sources_md and sources_md.strip():\n    \
+          \    footer_parts.append(\n            \"---\\n**Использованные документы\
+          \ базы знаний:**\\n\" + sources_md.strip()\n        )\n    if search_query\
+          \ and search_query.strip():\n        footer_parts.append(f\"*Поисковый запрос:\
+          \ «{search_query.strip()}»*\")\n\n    final_text = clean + (\"\\n\\n\" +\
+          \ \"\\n\\n\".join(footer_parts) if footer_parts else \"\")\n    return {\"\
+          final_text\": final_text}\n"
+        code_language: python3
+        desc: Чистит  thinking, вырезает [Источник N] для несуществующих документов
+          и прикладывает список источников.
+        outputs:
+          final_text:
+            children: null
+            type: string
+        selected: false
+        title: 6. Форматирование и источники
+        type: code
+        variables:
+        - value_selector:
+          - synthesize
+          - text
+          variable: answer_text
+        - value_selector:
+          - filter_ctx
+          - sources_md
+          variable: sources_md
+        - value_selector:
+          - clean_query
+          - query
+          variable: search_query
+        - value_selector:
+          - filter_ctx
+          - sources_links
+          variable: sources_links
+      height: 128
+      id: format_answer
+      position:
+        x: 2128.99161428061
+        y: 320
+      positionAbsolute:
+        x: 2128.99161428061
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#format_answer.final_text#}}'
+        desc: ''
+        selected: false
+        title: 7. Answer
+        type: answer
+        variables: []
+      height: 103
+      id: answer
+      position:
+        x: 2453.159748546928
+        y: 320
+      positionAbsolute:
+        x: 2453.159748546928
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        author: admin
+        desc: ''
+        height: 388
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"Работа с памятью (ползователь задаёт дополнительные вопросы)","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":1,"textStyle":"font-size:
+          16px;"}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 569
+      height: 388
+      id: '1796726107034'
+      position:
+        x: 332.15756955291897
+        y: 232.08164624456163
+      positionAbsolute:
+        x: 332.15756955291897
+        y: 232.08164624456163
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 569
+      zIndex: 0
+    - data:
+        author: admin
+        desc: ''
+        height: 387
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"Непосредственный поиск по базе данных","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":1,"textStyle":"font-size:
+          16px;"}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: cyan
+        title: ''
+        type: ''
+        width: 1466
+      height: 387
+      id: '1796726195047'
+      position:
+        x: 914.8141749364446
+        y: 232.08164624456163
+      positionAbsolute:
+        x: 914.8141749364446
+        y: 232.08164624456163
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 1466
+      zIndex: 0
+    viewport:
+      x: -610.9435793051543
+      y: 48.26986895075734
+      zoom: 0.6897177148028066
+  rag_pipeline_variables: []

@@ -13,12 +13,12 @@ dependencies:
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.84@e9731496bc4713033b1b404649598497232745fd12dbc665fc7481704f55dce8
+    marketplace_plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
     version: null
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.87@f91aff12eb99ddf7a35c82403f25f086fd65391914c3f5d48ce6f702bc7274ef
     version: null
 kind: app
 site:
@@ -546,11 +546,11 @@ workflow:
       height: 52
       id: text_stats
       position:
-        x: 684
-        y: 528.6000000000001
+        x: 675.4064626676006
+        y: 502.6000000000001
       positionAbsolute:
-        x: 684
-        y: 528.6000000000001
+        x: 675.4064626676006
+        y: 502.6000000000001
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -576,11 +576,11 @@ workflow:
       height: 124
       id: guard
       position:
-        x: 1026
-        y: 492.6000000000001
+        x: 1027.7846401268412
+        y: 502.6000000000001
       positionAbsolute:
-        x: 1026
-        y: 492.6000000000001
+        x: 1027.7846401268412
+        y: 502.6000000000001
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -606,11 +606,11 @@ workflow:
       height: 161
       id: merge_text
       position:
-        x: 3048.5714285714284
-        y: 484.74285714285713
+        x: 3030.105465407458
+        y: 432.09999999999997
       positionAbsolute:
-        x: 3048.5714285714284
-        y: 484.74285714285713
+        x: 3030.105465407458
+        y: 432.09999999999997
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -685,11 +685,11 @@ workflow:
       height: 124
       id: guard2
       position:
-        x: 3724
-        y: 396.09999999999997
+        x: 3733.374767998981
+        y: 432.09999999999997
       positionAbsolute:
-        x: 3724
-        y: 396.09999999999997
+        x: 3733.374767998981
+        y: 432.09999999999997
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -714,11 +714,11 @@ workflow:
       height: 423
       id: answer_bad_text
       position:
-        x: 4086
-        y: 18.25
+        x: 4093.0310759992353
+        y: -212.4077460708026
       positionAbsolute:
-        x: 4086
-        y: 18.25
+        x: 4093.0310759992353
+        y: -212.4077460708026
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -946,11 +946,11 @@ workflow:
       height: 124
       id: extract_clauses
       position:
-        x: 4086
-        y: 521.25
+        x: 4093.0310759992353
+        y: 512.6564626676006
       positionAbsolute:
-        x: 4086
-        y: 521.25
+        x: 4093.0310759992353
+        y: 512.6564626676006
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1015,11 +1015,11 @@ workflow:
       height: 52
       id: parse_clauses
       position:
-        x: 4428
-        y: 557.25
+        x: 4434.249845332653
+        y: 512.6564626676006
       positionAbsolute:
-        x: 4428
-        y: 557.25
+        x: 4434.249845332653
+        y: 512.6564626676006
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1045,11 +1045,11 @@ workflow:
       height: 124
       id: guard_json
       position:
-        x: 4770
-        y: 521.25
+        x: 4771.562461333164
+        y: 512.6564626676006
       positionAbsolute:
-        x: 4770
-        y: 521.25
+        x: 4771.562461333164
+        y: 512.6564626676006
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1077,11 +1077,11 @@ workflow:
       height: 535
       id: answer_no_json
       position:
-        x: 6178
-        y: 183.91666666666669
+        x: 6180.5095779439425
+        y: -182.48171314885536
       positionAbsolute:
-        x: 6178
-        y: 183.91666666666669
+        x: 6180.5095779439425
+        y: -182.48171314885536
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1247,7 +1247,7 @@ workflow:
 
 
             Режим проверки: строгий'
-        selected: true
+        selected: false
         structured_output:
           schema:
             additionalProperties: false
@@ -1327,12 +1327,12 @@ workflow:
       height: 124
       id: compliance_check
       position:
-        x: 5132
-        y: 742.25
+        x: 5167.155379996178
+        y: 590.6912506831395
       positionAbsolute:
-        x: 5132
-        y: 742.25
-      selected: true
+        x: 5167.155379996178
+        y: 590.6912506831395
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -1474,11 +1474,11 @@ workflow:
       height: 52
       id: verify_findings
       position:
-        x: 5474
-        y: 778.25
+        x: 5536.498453326541
+        y: 590.6912506831395
       positionAbsolute:
-        x: 5474
-        y: 778.25
+        x: 5536.498453326541
+        y: 590.6912506831395
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1504,11 +1504,11 @@ workflow:
       height: 124
       id: guard_cmp
       position:
-        x: 5816
-        y: 742.25
+        x: 5885.155179875399
+        y: 590.6912506831395
       positionAbsolute:
-        x: 5816
-        y: 742.25
+        x: 5885.155179875399
+        y: 590.6912506831395
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1631,11 +1631,11 @@ workflow:
       height: 52
       id: risk_score
       position:
-        x: 6158
-        y: 798.9166666666667
+        x: 6223.24902654249
+        y: 668.4186135816864
       positionAbsolute:
-        x: 6158
-        y: 798.9166666666667
+        x: 6223.24902654249
+        y: 668.4186135816864
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1664,7 +1664,8 @@ workflow:
           name: qwen3-6-35b-a3b
           provider: langgenius/openai_api_compatible/openai_api_compatible
         prompt_template:
-        - role: system
+        - id: 098ccd59-26a6-4dd9-9b20-bdee95a47fed
+          role: system
           text: "Ты — руководитель договорного отдела. Ты пишешь заключение для коммерческого\
             \ директора:\nкоротко, по делу, без юридического тумана. Заключение читают,\
             \ чтобы принять решение\n«подписывать / править / отказаться».\n\nПРАВИЛА:\n\
@@ -1695,7 +1696,8 @@ workflow:
             \ действие с ответственным (юрист /\n   руководитель закупок / коммерческий\
             \ директор).\n10. Объём — до 700 слов. Без markdown-таблиц шире 6 колонок:\
             \ они не читаются в чате.\n11. Пиши по-русски, обычным деловым языком."
-        - role: user
+        - id: 59e8ac41-7c8d-4686-8ab1-f3fa2e0b351f
+          role: user
           text: 'Сформируй заключение.
 
 
@@ -1735,11 +1737,11 @@ workflow:
       height: 88
       id: report
       position:
-        x: 6500
-        y: 780.9166666666667
+        x: 6552.3211658799855
+        y: 668.4186135816864
       positionAbsolute:
-        x: 6500
-        y: 780.9166666666667
+        x: 6552.3211658799855
+        y: 668.4186135816864
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1756,11 +1758,11 @@ workflow:
       height: 103
       id: answer
       position:
-        x: 6842
-        y: 773.4166666666667
+        x: 6914.799049155307
+        y: 668.4186135816864
       positionAbsolute:
-        x: 6842
-        y: 773.4166666666667
+        x: 6914.799049155307
+        y: 668.4186135816864
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1878,11 +1880,11 @@ workflow:
       height: 88
       id: pdf_to_png
       position:
-        x: 1750
-        y: 78
+        x: 1729.9233764484648
+        y: 128.19155887883863
       positionAbsolute:
-        x: 1750
-        y: 78
+        x: 1729.9233764484648
+        y: 128.19155887883863
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1912,10 +1914,10 @@ workflow:
       height: 244
       id: iteration_pages
       position:
-        x: 2092
+        x: 2094.509577943942
         y: 0
       positionAbsolute:
-        x: 2092
+        x: 2094.509577943942
         y: 0
       selected: false
       sourcePosition: right
@@ -1937,7 +1939,7 @@ workflow:
         x: 60
         y: 98
       positionAbsolute:
-        x: 2152
+        x: 2154.509577943942
         y: 98
       selectable: false
       selected: false
@@ -2024,7 +2026,7 @@ workflow:
         x: 184
         y: 60
       positionAbsolute:
-        x: 2276
+        x: 2278.509577943942
         y: 60
       selected: false
       sourcePosition: right
@@ -2148,19 +2150,180 @@ workflow:
       height: 124
       id: vision_image
       position:
-        x: 2678
-        y: 223.99999999999994
+        x: 2600.2030837377997
+        y: 289.2490265424902
       positionAbsolute:
-        x: 2678
-        y: 223.99999999999994
+        x: 2600.2030837377997
+        y: 289.2490265424902
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
       zIndex: 0
+    - data:
+        author: admin
+        desc: ''
+        height: 521
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"Извлечение текста из файла","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":1,"textStyle":"font-size:
+          16px;"}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 970
+      height: 521
+      id: '1796586384567'
+      position:
+        x: 324.4273893031156
+        y: 268.7702951679956
+      positionAbsolute:
+        x: 324.4273893031156
+        y: 268.7702951679956
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 970
+      zIndex: 0
+    - data:
+        author: admin
+        desc: ''
+        height: 877
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"Распознавание сканов","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":1,"textStyle":"font-size:
+          16px;"}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: cyan
+        title: ''
+        type: ''
+        width: 1676
+      height: 877
+      id: '1796586465137'
+      position:
+        x: 1318.8308666460412
+        y: -81.61227403403812
+      positionAbsolute:
+        x: 1318.8308666460412
+        y: -81.61227403403812
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 1676
+      zIndex: 0
+    - data:
+        author: admin
+        desc: ''
+        height: 530
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"Финальный
+          шаг определения наличия текста","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 976
+      height: 530
+      id: '1796586757201'
+      position:
+        x: 3009.5732131267196
+        y: 268.7702951679956
+      positionAbsolute:
+        x: 3009.5732131267196
+        y: 268.7702951679956
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 976
+      zIndex: 0
+    - data:
+        author: admin
+        desc: ''
+        height: 523
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"Разбор договора на отдельные условия","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":1,"textStyle":"font-size:
+          16px;"}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: yellow
+        title: ''
+        type: ''
+        width: 1034
+      height: 523
+      id: '1796586919367'
+      position:
+        x: 4035.670959284013
+        y: 272.75748147304677
+      positionAbsolute:
+        x: 4035.670959284013
+        y: 272.75748147304677
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 1034
+      zIndex: 0
+    - data:
+        author: admin
+        desc: ''
+        height: 515
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"Сравнение условий договора с политикой","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":1,"textStyle":"font-size:
+          16px;"}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: pink
+        title: ''
+        type: ''
+        width: 1061
+      height: 515
+      id: '1796586973185'
+      position:
+        x: 5089.444353006121
+        y: 279.7309818726784
+      positionAbsolute:
+        x: 5089.444353006121
+        y: 279.7309818726784
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 1061
+      zIndex: 0
+    - data:
+        author: admin
+        desc: ''
+        height: 380
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"Формирование результата для вывода пользователю","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":1,"textStyle":"font-size:
+          16px;"}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: violet
+        title: ''
+        type: ''
+        width: 649
+      height: 380
+      id: '1796587075286'
+      position:
+        x: 6197.456083169807
+        y: 419.97582324304716
+      positionAbsolute:
+        x: 6197.456083169807
+        y: 419.97582324304716
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 649
+      zIndex: 0
     viewport:
-      x: -1873.485780205564
-      y: 20.00583155901569
-      zoom: 0.4194292374271958
+      x: -8728.196223939662
+      y: -69.00671269047234
+      zoom: 1.4334590908386102
   rag_pipeline_variables: []
