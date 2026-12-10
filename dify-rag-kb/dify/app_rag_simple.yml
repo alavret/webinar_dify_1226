@@ -1,0 +1,244 @@
+app:
+  description: 'Упрощённый RAG-чатбот для вебинара: Start → Поиск в БЗ (bge-m3 + bge-reranker-v2-m3) → LLM (qwen3-6-35b-a3b)
+    → Answer.'
+  icon: 📚
+  icon_background: '#D1FADF'
+  mode: advanced-chat
+  name: Корпоративный RAG — простой вариант
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.84@e9731496bc4713033b1b404649598497232745fd12dbc665fc7481704f55dce8
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      number_limits: 3
+    opening_statement: 'Здравствуйте! Я корпоративный ассистент ООО «Вектор-Снаб».
+
+
+      Отвечу по базе знаний компании: контакты сотрудников, ИТ-поддержка (VPN, ПО, печать), заказ оборудования,
+      мебели, канцтоваров и оформление пропусков/парковки.'
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - Как заказать канцтовары и когда их выдают?
+    - При подключении к VPN возникает ошибка ERR-VPN-401 — что делать?
+    - Как оформить гостевой пропуск и парковку для клиента?
+    - Какой размер годовой премии в компании?
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: knowledge-retrieval
+      id: e-start-retrieve-source
+      source: start
+      sourceHandle: source
+      target: retrieve
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: e-retrieve-llm_answer-source
+      source: retrieve
+      sourceHandle: source
+      target: llm_answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: answer
+      id: e-llm_answer-answer-source
+      source: llm_answer
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables: []
+      height: 100
+      id: start
+      position:
+        x: 60
+        y: 300
+      positionAbsolute:
+        x: 60
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 0
+    - data:
+        desc: После импорта выберите созданную Базу знаний (6 PDF ООО «Вектор-Снаб»).
+        selected: false
+        title: 1. Поиск в базе знаний
+        type: knowledge-retrieval
+        dataset_ids: []
+        query_variable_selector:
+        - sys
+        - query
+        query_attachment_selector: []
+        retrieval_mode: multiple
+        multiple_retrieval_config:
+          top_k: 4
+          score_threshold: null
+          reranking_mode: reranking_model
+          reranking_enable: true
+          reranking_model:
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+            model: bge-reranker-v2-m3
+        metadata_filtering_mode: disabled
+      height: 100
+      id: retrieve
+      position:
+        x: 360
+        y: 300
+      positionAbsolute:
+        x: 360
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 0
+    - data:
+        desc: ''
+        selected: false
+        title: 2. Ответ ассистента
+        type: llm
+        model:
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+          name: qwen3-6-35b-a3b
+          mode: chat
+          completion_params:
+            temperature: 0.1
+            max_tokens: 1500
+            enable_thinking: false
+        prompt_template:
+        - role: system
+          text: "Ты — внутренний корпоративный ассистент ООО «Вектор-Снаб».\nТы отвечаешь на вопросы сотрудников\
+            \ строго на основании фрагментов корпоративной базы знаний ниже.\n\nФРАГМЕНТЫ БАЗЫ ЗНАНИЙ:\n{{#context#}}\n\
+            \nПРАВИЛА ОТВЕТА:\n1. Используй ТОЛЬКО факты, числа, контакты, коды форм и регламенты из фрагментов\
+            \ выше.\n2. Не додумывай правила, сроки, суммы и контакты, которых нет во фрагментах.\n3. Если в предоставленных\
+            \ фрагментах нет ответа на вопрос, честно напиши:\n   «В корпоративной базе знаний нет информации по\
+            \ этому вопросу. Рекомендую уточнить напрямую в профильном подразделении (ИТ Service Desk — доб. 1111,\
+            \ АХО — доб. 1200, HR — доб. 1305).»\n4. Отвечай структурированно и кратко на русском языке: укажи пошаговые\
+            \ действия, нужную форму заявки, контакты ответственного и сроки, если они есть в документах.\n5. Не\
+            \ выводи внутренние рассуждения и служебные теги — только готовый ответ сотруднику."
+        - role: user
+          text: '{{#sys.query#}}'
+        context:
+          enabled: true
+          variable_selector:
+          - retrieve
+          - result
+        vision:
+          enabled: false
+          configs:
+            detail: high
+            variable_selector: []
+        memory:
+          query_prompt_template: ''
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 6
+        structured_output_enabled: false
+        structured_output: null
+        error_strategy: default-value
+        default_value:
+        - key: text
+          type: string
+          value: Сервис временно не смог сформировать ответ. Попробуйте повторить запрос.
+      height: 100
+      id: llm_answer
+      position:
+        x: 680
+        y: 300
+      positionAbsolute:
+        x: 680
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 0
+    - data:
+        desc: ''
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+        answer: '{{#llm_answer.text#}}'
+      height: 100
+      id: answer
+      position:
+        x: 1000
+        y: 300
+      positionAbsolute:
+        x: 1000
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 0
+    viewport:
+      x: 40
+      y: 40
+      zoom: 0.9

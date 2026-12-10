@@ -1,0 +1,719 @@
+app:
+  description: 'Упрощённый сценарий для вебинара: загрузка файла письма (.txt/.eml)
+    → Decision-модель MWS clef-flash → маршрутизация на 4 категории (КП, Поддержка,
+    Жалоба, Спам).'
+  icon: 📬
+  icon_background: '#E0F2FE'
+  icon_type: emoji
+  mode: workflow
+  name: 3.1 Разбор почты (clef-flash) — простой вариант
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: en-US
+  description: null
+  icon: 📬
+  icon_background: '#E0F2FE'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: Разбор почты (clef-flash) — простой вариант
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: URL эндпоинта Decision-модели clef-flash в вашем проекте MWS Model
+      Hub
+    id: env-mws-clef-url
+    name: MWS_CLEF_URL
+    selector:
+    - env
+    - MWS_CLEF_URL
+    value: https://gpt.mwsapis.ru/projects/alavret/typesafe/v1/systemone
+    value_type: string
+  - description: API-ключ сервисной учётной записи MWS Model Hub (впишите свой ключ
+      после импорта)
+    id: env-mws-api-key
+    name: MWS_API_KEY
+    selector:
+    - env
+    - MWS_API_KEY
+    value: ''
+    value_type: secret
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - txt
+      - eml
+      - md
+      allowed_file_types:
+      - document
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: true
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 10
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 5
+      number_limits: 1
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: e-start-extract-source
+      source: start
+      sourceHandle: source
+      target: extract
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: e-extract-prep_clef-source
+      source: extract
+      sourceHandle: source
+      target: prep_clef
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: e-prep_clef-clef_api-source
+      source: prep_clef
+      sourceHandle: source
+      target: clef_api
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: e-clef_api-parse_clef-source
+      source: clef_api
+      sourceHandle: source
+      target: parse_clef
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: e-parse_clef-router-source
+      source: parse_clef
+      sourceHandle: source
+      target: router
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: e-router-end_kp-case_kp
+      selected: false
+      source: router
+      sourceHandle: case_kp
+      target: end_kp
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: e-router-end_support-case_support
+      selected: false
+      source: router
+      sourceHandle: case_support
+      target: end_support
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: e-router-end_complaint-case_complaint
+      source: router
+      sourceHandle: case_complaint
+      target: end_complaint
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: e-router-end_spam-false
+      source: router
+      sourceHandle: 'false'
+      target: end_spam
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: Загрузите готовый .txt или .eml файл письма из папки sample_emails/.
+        selected: false
+        title: Старт (файл письма)
+        type: start
+        variables:
+        - allowed_file_extensions:
+          - txt
+          - eml
+          - md
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          allowed_upload_methods:
+          - local_file
+          - remote_url
+          label: Файл письма (.txt / .eml)
+          max_length: 15
+          number_limits: 1
+          required: true
+          type: file
+          variable: email_file
+      height: 169
+      id: start
+      position:
+        x: 2.5162662753544964
+        y: 513
+      positionAbsolute:
+        x: 2.5162662753544964
+        y: 513
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        desc: Извлекает текст и заголовки из загруженного файла.
+        error_strategy: default-value
+        is_array_file: false
+        selected: false
+        title: 1. Чтение файла письма
+        type: document-extractor
+        variable_selector:
+        - start
+        - email_file
+      height: 148
+      id: extract
+      position:
+        x: 342
+        y: 534
+      positionAbsolute:
+        x: 342
+        y: 534
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\n\ndef main(raw_text: str) -> dict:\n    text\
+          \ = (raw_text or \"\").replace(\"\\r\\n\", \"\\n\").strip()\n    sender\
+          \ = \"не указан\"\n    subject = \"без темы\"\n    body = text\n\n    #\
+          \ Разбираем заголовки From / Subject, если они есть в .txt-файле письма\n\
+          \    if \"\\n\\n\" in text:\n        head_part, rest = text.split(\"\\n\\\
+          n\", 1)\n        head_lines = head_part.splitlines()\n        if any(re.match(r\"\
+          ^(From|Subject|To|Date):\", ln, re.I) for ln in head_lines):\n         \
+          \   for ln in head_lines:\n                m_from = re.match(r\"^From:\\\
+          s*(.+)$\", ln, re.I)\n                m_subj = re.match(r\"^Subject:\\s*(.+)$\"\
+          , ln, re.I)\n                if m_from:\n                    sender = m_from.group(1).strip()\n\
+          \                elif m_subj:\n                    subject = m_subj.group(1).strip()\n\
+          \            body = rest.strip()\n\n    state_text = f\"От: {sender}\\nТема:\
+          \ {subject}\\n\\nТекст письма:\\n{body[:5000]}\"\n\n    payload = {\n  \
+          \      \"model\": \"clef-flash\",\n        \"state\": state_text,\n    \
+          \    \"questions\": {\n            \"category\": {\n                \"type\"\
+          : \"choice\",\n                \"instructions\": (\n                   \
+          \ \"Определи категорию входящего письма в компанию ООО «Вектор-Снаб» \"\n\
+          \                    \"(поставщик ИТ- и промышленного оборудования).\"\n\
+          \                ),\n                \"criteria\": {\n                 \
+          \   \"spam\": (\n                        \"Спам, реклама, фишинг, холодные\
+          \ массовые рассылки, предложения \"\n                        \"спонсорства/крипто/баз\
+          \ контактов, не связанные с продуктами компании.\"\n                   \
+          \ ),\n                    \"commercial_proposal\": (\n                 \
+          \       \"Запрос на коммерческое предложение (КП), расчёт стоимости, прайс-лист,\
+          \ \"\n                        \"закупку оборудования, участие в тендере\
+          \ или условия поставки.\"\n                    ),\n                    \"\
+          support\": (\n                        \"Запрос в техподдержку: помощь с\
+          \ настройкой, обновлением, подключением, \"\n                        \"\
+          консультация по эксплуатации или разбор технической ошибки.\"\n        \
+          \            ),\n                    \"complaint\": (\n                \
+          \        \"Жалоба или претензия на продукт, брак, недопоставку, задержку\
+          \ отгрузки, \"\n                        \"некачественный сервис, требование\
+          \ замены, возврата или компенсации.\"\n                    ),\n        \
+          \        },\n            }\n        },\n    }\n\n    return {\n        \"\
+          sender\": sender,\n        \"subject\": subject,\n        \"payload_json\"\
+          : json.dumps(payload, ensure_ascii=False),\n    }\n"
+        code_language: python3
+        desc: Извлекает From/Subject и формирует JSON для /typesafe/v1/systemone.
+        outputs:
+          payload_json:
+            children: null
+            type: string
+          sender:
+            children: null
+            type: string
+          subject:
+            children: null
+            type: string
+        selected: false
+        title: 2. Запрос к clef-flash
+        type: code
+        variables:
+        - value_selector:
+          - extract
+          - text
+          variable: raw_text
+      height: 112
+      id: prep_clef
+      position:
+        x: 671.1428571428569
+        y: 534
+      positionAbsolute:
+        x: 671.1428571428569
+        y: 534
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        authorization:
+          config:
+            api_key: '{{#env.MWS_API_KEY#}}'
+            header: ''
+            type: bearer
+          type: api-key
+        body:
+          data:
+          - id: body-json-1
+            key: ''
+            type: text
+            value: '{{#prep_clef.payload_json#}}'
+          type: json
+        default_value:
+        - key: status_code
+          type: number
+          value: 0
+        - key: body
+          type: string
+          value: ''
+        desc: Вызов MWS Model Hub (/typesafe/v1/systemone) за 1 forward pass (output_tokens=0).
+        error_strategy: default-value
+        headers: 'Content-Type: application/json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        ssl_verify: true
+        timeout:
+          connect: 10
+          read: 30
+          write: 10
+        title: 3. Decision-модель clef-flash
+        type: http-request
+        url: '{{#env.MWS_CLEF_URL#}}'
+        variables: []
+      height: 221
+      id: clef_api
+      position:
+        x: 1017.4285714285711
+        y: 534
+      positionAbsolute:
+        x: 1017.4285714285711
+        y: 534
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\nROUTE_MAP = {\n    \"commercial_proposal\": (\"Запрос\
+          \ КП\", \"sales@vektor-snab.ru\", \"Переслать в отдел продаж\"),\n    \"\
+          support\": (\"Техподдержка\", \"support@vektor-snab.ru\", \"Переслать в\
+          \ службу поддержки\"),\n    \"complaint\": (\"Жалоба / претензия\", \"quality@vektor-snab.ru\"\
+          , \"Срочно переслать в отдел качества\"),\n    \"spam\": (\"Спам / реклама\"\
+          , \"quarantine (не пересылать)\", \"Отправить в карантин\"),\n}\n\n\ndef\
+          \ main(status_code: int, response_body: str, sender: str, subject: str)\
+          \ -> dict:\n    if int(status_code or 0) != 200 or not response_body:\n\
+          \        return {\n            \"category\": \"spam\",\n            \"category_ru\"\
+          : \"Ошибка API clef-flash\",\n            \"confidence_pct\": \"0.0%\",\n\
+          \            \"target_mailbox\": \"triage@vektor-snab.ru\",\n          \
+          \  \"routing_report\": (\n                f\"Ошибка вызова MWS Model Hub\
+          \ (HTTP {status_code}). \"\n                f\"Проверьте переменные окружения\
+          \ MWS_CLEF_URL и MWS_API_KEY.\\n\"\n                f\"Ответ: {(response_body\
+          \ or '')[:400]}\"\n            ),\n        }\n\n    try:\n        data =\
+          \ json.loads(response_body)\n    except Exception as exc:\n        return\
+          \ {\n            \"category\": \"spam\",\n            \"category_ru\": \"\
+          Ошибка разбора JSON\",\n            \"confidence_pct\": \"0.0%\",\n    \
+          \        \"target_mailbox\": \"triage@vektor-snab.ru\",\n            \"\
+          routing_report\": f\"Не удалось разобрать ответ clef-flash: {exc}\",\n \
+          \       }\n\n    ans = (data.get(\"answers\") or {}).get(\"category\") or\
+          \ {}\n    category = str(ans.get(\"choice\") or \"spam\")\n    confidence\
+          \ = float(ans.get(\"confidence\") or 0.0)\n    probs = ans.get(\"probabilities\"\
+          ) or {}\n    usage = data.get(\"usage\") or {}\n\n    cat_ru, mailbox, action\
+          \ = ROUTE_MAP.get(\n        category, (\"Не определено\", \"triage@vektor-snab.ru\"\
+          , \"Проверить вручную\")\n    )\n\n    sorted_probs = sorted(probs.items(),\
+          \ key=lambda kv: float(kv[1]), reverse=True)\n    prob_lines = []\n    for\
+          \ k, v in sorted_probs:\n        lbl = ROUTE_MAP.get(k, (k, \"\", \"\"))[0]\n\
+          \        prob_lines.append(f\"- **{lbl}** (`{k}`): {float(v) * 100:.1f}%\"\
+          )\n\n    report = (\n        f\"### Решение маршрутизатора (`clef-flash`)\\\
+          n\\n\"\n        f\"- **Отправитель:** {sender}\\n\"\n        f\"- **Тема:**\
+          \ {subject}\\n\"\n        f\"- **Категория:** **{cat_ru}** (`{category}`)\\\
+          n\"\n        f\"- **Уверенность:** **{confidence * 100:.1f}%**\\n\"\n  \
+          \      f\"- **Целевой ящик:** `{mailbox}`\\n\"\n        f\"- **Действие:**\
+          \ {action}\\n\"\n        f\"- **Токены:** вход={usage.get('prompt_tokens',\
+          \ 0)}, генерация={usage.get('output_tokens', 0)}\\n\\n\"\n        f\"####\
+          \ Распределение вероятностей\\n\"\n        + \"\\n\".join(prob_lines)\n\
+          \    )\n\n    return {\n        \"category\": category,\n        \"category_ru\"\
+          : cat_ru,\n        \"confidence_pct\": f\"{confidence * 100:.1f}%\",\n \
+          \       \"target_mailbox\": mailbox,\n        \"routing_report\": report,\n\
+          \    }\n"
+        code_language: python3
+        desc: Читает категорию, confidence и таблицу вероятностей.
+        outputs:
+          category:
+            children: null
+            type: string
+          category_ru:
+            children: null
+            type: string
+          confidence_pct:
+            children: null
+            type: string
+          routing_report:
+            children: null
+            type: string
+          target_mailbox:
+            children: null
+            type: string
+        selected: false
+        title: 4. Разбор решения
+        type: code
+        variables:
+        - value_selector:
+          - clef_api
+          - status_code
+          variable: status_code
+        - value_selector:
+          - clef_api
+          - body
+          variable: response_body
+        - value_selector:
+          - prep_clef
+          - sender
+          variable: sender
+        - value_selector:
+          - prep_clef
+          - subject
+          variable: subject
+      height: 96
+      id: parse_clef
+      position:
+        x: 1366.5714285714284
+        y: 534
+      positionAbsolute:
+        x: 1366.5714285714284
+        y: 534
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: case_kp
+          conditions:
+          - comparison_operator: is
+            id: cond_kp
+            value: commercial_proposal
+            varType: string
+            variable_selector:
+            - parse_clef
+            - category
+          id: case_kp
+          logical_operator: and
+        - case_id: case_support
+          conditions:
+          - comparison_operator: is
+            id: cond_support
+            value: support
+            varType: string
+            variable_selector:
+            - parse_clef
+            - category
+          id: case_support
+          logical_operator: and
+        - case_id: case_complaint
+          conditions:
+          - comparison_operator: is
+            id: cond_complaint
+            value: complaint
+            varType: string
+            variable_selector:
+            - parse_clef
+            - category
+          id: case_complaint
+          logical_operator: and
+        desc: Разделяет поток писем по 4 целевым направлениям.
+        selected: false
+        title: 5. Маршрутизация (4 ветки)
+        type: if-else
+      height: 336
+      id: router
+      position:
+        x: 1710
+        y: 440
+      positionAbsolute:
+        x: 1710
+        y: 440
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: Запрос КП перенаправляется на sales@vektor-snab.ru.
+        outputs:
+        - value_selector:
+          - parse_clef
+          - category
+          value_type: string
+          variable: category
+        - value_selector:
+          - parse_clef
+          - category_ru
+          value_type: string
+          variable: category_ru
+        - value_selector:
+          - parse_clef
+          - confidence_pct
+          value_type: string
+          variable: confidence_pct
+        - value_selector:
+          - parse_clef
+          - target_mailbox
+          value_type: string
+          variable: target_mailbox
+        - value_selector:
+          - parse_clef
+          - routing_report
+          value_type: string
+          variable: routing_report
+        selected: false
+        title: → Отдел продаж (sales@)
+        type: end
+      height: 236
+      id: end_kp
+      position:
+        x: 2072
+        y: 0
+      positionAbsolute:
+        x: 2072
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: Технический запрос перенаправляется на support@vektor-snab.ru.
+        outputs:
+        - value_selector:
+          - parse_clef
+          - category
+          value_type: string
+          variable: category
+        - value_selector:
+          - parse_clef
+          - category_ru
+          value_type: string
+          variable: category_ru
+        - value_selector:
+          - parse_clef
+          - confidence_pct
+          value_type: string
+          variable: confidence_pct
+        - value_selector:
+          - parse_clef
+          - target_mailbox
+          value_type: string
+          variable: target_mailbox
+        - value_selector:
+          - parse_clef
+          - routing_report
+          value_type: string
+          variable: routing_report
+        selected: false
+        title: → Техподдержка (support@)
+        type: end
+      height: 252
+      id: end_support
+      position:
+        x: 2072
+        y: 316
+      positionAbsolute:
+        x: 2072
+        y: 316
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: Жалоба / претензия перенаправляется на quality@vektor-snab.ru.
+        outputs:
+        - value_selector:
+          - parse_clef
+          - category
+          value_type: string
+          variable: category
+        - value_selector:
+          - parse_clef
+          - category_ru
+          value_type: string
+          variable: category_ru
+        - value_selector:
+          - parse_clef
+          - confidence_pct
+          value_type: string
+          variable: confidence_pct
+        - value_selector:
+          - parse_clef
+          - target_mailbox
+          value_type: string
+          variable: target_mailbox
+        - value_selector:
+          - parse_clef
+          - routing_report
+          value_type: string
+          variable: routing_report
+        selected: false
+        title: → Отдел качества (quality@)
+        type: end
+      height: 252
+      id: end_complaint
+      position:
+        x: 2072
+        y: 648
+      positionAbsolute:
+        x: 2072
+        y: 648
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: Спам и холодные рассылки не пересылаются сотрудникам.
+        outputs:
+        - value_selector:
+          - parse_clef
+          - category
+          value_type: string
+          variable: category
+        - value_selector:
+          - parse_clef
+          - category_ru
+          value_type: string
+          variable: category_ru
+        - value_selector:
+          - parse_clef
+          - confidence_pct
+          value_type: string
+          variable: confidence_pct
+        - value_selector:
+          - parse_clef
+          - target_mailbox
+          value_type: string
+          variable: target_mailbox
+        - value_selector:
+          - parse_clef
+          - routing_report
+          value_type: string
+          variable: routing_report
+        selected: false
+        title: → Карантин (Спам)
+        type: end
+      height: 236
+      id: end_spam
+      position:
+        x: 2072
+        y: 980
+      positionAbsolute:
+        x: 2072
+        y: 980
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 235.9412295675661
+      y: -82.22162787725142
+      zoom: 0.7948284406896643
+  rag_pipeline_variables: []

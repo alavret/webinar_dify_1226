@@ -1,0 +1,10 @@
+From: triage-bot@vektor-snab.ru
+To: inbox@vektor-snab.ru
+Date: Thu, 26 Nov 2026 15:00:05 +0300
+Message-ID: <msg-08-loop@vektor-snab.ru>
+Subject: [P2][Запрос КП] Запрос КП на поставку 40 управляемых коммутаторов L3
+X-MWS-Triage-Routed: true
+
+Автоматическая пересылка от MWS Email Triage.
+Категория: commercial_proposal
+Оригинальное письмо: просим прислать КП на 40 коммутаторов.
