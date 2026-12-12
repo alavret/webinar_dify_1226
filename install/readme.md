@@ -67,7 +67,7 @@
 
 ## Каталог terraform
 
-`terraform/` пока пуст — зарезервирован под описание инфраструктуры кодом (Terraform). Для установки он не нужен.
+[`terraform/`](terraform/) — развёртывание ВМ в MWS Cloud Platform и автоматическая установка на неё Dify скриптом `scripts/install_dify.sh` через `cloud-init`. Создаются сеть, подсеть, правило файрвола (22/80/443), публичный IP и ВМ `vmTypes/gen-4-8` (4 vCPU / 8 ГБ RAM) с диском 50 ГБ. Инструкция — [`terraform/README.md`](terraform/README.md).
 
 ## Что выбрать
 

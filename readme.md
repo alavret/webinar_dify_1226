@@ -51,7 +51,7 @@ Workflow классифицирует письма на **Спам / Запро�
 
 Порядок:
 
-1. Развернуть Dify по руководству [`install/01_setup_dify.md`](install/01_setup_dify.md) — вручную или скриптом `install/scripts/install_dify.sh`. Поддерживаются домен с Let's Encrypt, голый IP с самоподписанным сертификатом и IP без HTTPS.
+1. Развернуть Dify по руководству [`install/01_setup_dify.md`](install/01_setup_dify.md) — вручную, скриптом `install/scripts/install_dify.sh` или через Terraform ([`install/terraform/`](install/terraform/)): Terraform создаёт ВМ в MWS и запускает этот же скрипт автоматически. Поддерживаются домен с Let's Encrypt, голый IP с самоподписанным сертификатом и IP без HTTPS.
 2. По желанию добавить вспомогательные сервисы: [Firecrawl](install/02-firecrawl.md) для скрейпинга сайтов и [SearXNG](install/03-searxng.md) для поиска в интернете.
 3. Импортировать нужный сценарий в Dify (файлы `dify/*.yml`) и следовать README каталога.
 

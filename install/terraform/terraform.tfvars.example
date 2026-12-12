@@ -1,0 +1,17 @@
+# Скопируйте файл в terraform.tfvars и заполните значения.
+# project можно не задавать, если в окружении есть MWS_PROJECT.
+
+# project = "my-project"
+# zone    = "ru-central1-a"
+
+dify_admin_email    = "admin@example.com"
+dify_admin_password = "ChangeMe-Strong-Password"
+
+# Публичный SSH-ключ, чтобы зайти в ВМ (необязательно).
+# ssh_public_key = "ssh-ed25519 AAAA... user@example"
+
+# HTTPS с самоподписанным сертификатом (по IP). false — Dify по HTTP.
+# self_signed_cert = true
+
+# Подготовить sandbox к сценарию IMAP/SMTP.
+# enable_imap_scenario = false
